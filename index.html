@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For You, Srishti 💖</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Poppins:wght@300;600&display=swap" rel="stylesheet">
+
+<style>
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:'Poppins',sans-serif;
+  background:linear-gradient(45deg,#ff6b9d,#c44569,#f8b500,#ff9ff3);
+  background-size:400% 400%;
+  animation:bg 15s ease infinite;
+  color:#fff;
+  overflow-x:hidden;
+}
+@keyframes bg{
+  0%{background-position:0% 50%}
+  50%{background-position:100% 50%}
+  100%{background-position:0% 50%}
+}
+
+.container{
+  max-width:1100px;
+  margin:auto;
+  padding:30px;
+  text-align:center;
+}
+
+h1,h2{
+  font-family:'Dancing Script',cursive;
+}
+h1{
+  font-size:4em;
+  margin-bottom:10px;
+}
+
+/* PHOTO STRIP */
+.photo-strip{
+  display:flex;
+  gap:15px;
+  justify-content:center;
+  flex-wrap:wrap;
+  margin:40px 0;
+}
+.photo{
+  width:220px;
+  height:280px;
+  border-radius:20px;
+  overflow:hidden;
+  box-shadow:0 15px 35px rgba(0,0,0,.3);
+  transition:.4s;
+  position:relative;
+}
+.photo:hover{
+  transform:scale(1.08) rotate(-1deg);
+}
+.photo::after{
+  content:attr(data-text);
+  position:absolute;
+  bottom:0;
+  left:0;
+  right:0;
+  background:rgba(0,0,0,.65);
+  padding:10px;
+  font-size:.9em;
+  transform:translateY(100%);
+  transition:.3s;
+}
+.photo:hover::after{transform:translateY(0)}
+.photo img{width:100%;height:100%;object-fit:cover}
+
+/* TIMELINE */
+.timeline{
+  max-width:600px;
+  margin:70px auto;
+}
+.moment{
+  background:rgba(255,255,255,.15);
+  padding:18px;
+  margin:15px 0;
+  border-radius:16px;
+  opacity:0;
+  transform:translateY(30px);
+  transition:.6s;
+}
+.moment.show{
+  opacity:1;
+  transform:translateY(0);
+}
+
+/* LETTER SECTION */
+.letters{
+  margin:80px 0;
+}
+.envelopes{
+  display:flex;
+  gap:30px;
+  justify-content:center;
+  flex-wrap:wrap;
+}
+.envelope{
+  width:260px;
+  height:180px;
+  background:rgba(255,255,255,.2);
+  border-radius:20px;
+  position:relative;
+  cursor:pointer;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-family:'Dancing Script',cursive;
+  font-size:1.6em;
+  transition:.4s;
+}
+.envelope:hover{
+  transform:scale(1.05);
+}
+.envelope span{
+  opacity:.9;
+}
+
+/* MODAL LETTER */
+.letter-modal{
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,.9);
+  display:none;
+  align-items:center;
+  justify-content:center;
+  z-index:20;
+}
+.letter-content{
+  max-width:90%;
+  max-height:90%;
+  animation:fadeIn .4s;
+  box-shadow:0 0 40px rgba(255,182,193,.6);
+}
+@keyframes fadeIn{
+  from{opacity:0;transform:scale(.9)}
+  to{opacity:1;transform:scale(1)}
+}
+.close{
+  position:absolute;
+  top:20px;
+  right:30px;
+  font-size:40px;
+  cursor:pointer;
+}
+
+/* LOVE GENERATOR */
+.generator{
+  margin:60px 0;
+}
+.generator p{
+  font-family:'Dancing Script',cursive;
+  font-size:2em;
+}
+.generator button{
+  padding:12px 30px;
+  border:none;
+  border-radius:30px;
+  background:#ff69b4;
+  font-size:1.2em;
+  cursor:pointer;
+}
+
+/* SECRET */
+.secret{
+  margin:50px 0;
+  font-size:3em;
+  cursor:pointer;
+}
+.secret-msg{
+  opacity:0;
+  font-family:'Dancing Script',cursive;
+  font-size:2em;
+  transition:.5s;
+}
+.secret-msg.show{opacity:1}
+
+/* PROPOSAL */
+.proposal-btn{
+  margin:30px;
+  padding:20px 40px;
+  font-size:2em;
+  border-radius:50px;
+  border:none;
+  background:#ff1493;
+  cursor:pointer;
+  font-family:'Dancing Script',cursive;
+}
+.no{
+  background:#ffa500;
+  position:relative;
+}
+
+/* HEARTS */
+.heart{
+  position:fixed;
+  bottom:-20px;
+  font-size:20px;
+  animation:float 6s linear infinite;
+}
+@keyframes float{
+  from{transform:translateY(0);opacity:1}
+  to{transform:translateY(-120vh);opacity:0}
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>Dear Srishtu 💖</h1>
+
+<div class="photo-strip">
+  <div class="photo" data-text="That smile I fell for ✨"><img src="IMG_0628.jpeg"></div>
+  <div class="photo" data-text="Road trips & quiet love 🚗"><img src="IMG_1493.jpeg"></div>
+  <div class="photo" data-text="You. Always you 🤍"><img src="IMG_9734.jpeg"></div>
+</div>
+
+<h2>Our Little Forever</h2>
+<div class="timeline">
+  <div class="moment">✨ From “mittr” to “kuchipuchi”</div>
+  <div class="moment">🌙 Late nights & sleepy calls</div>
+  <div class="moment">💌 Letters that changed everything</div>
+  <div class="moment">🌱 Choosing each other daily</div>
+</div>
+
+<!-- LOVE LETTERS -->
+<div class="letters">
+  <h2>Words We Wrote With Our Hearts 💌</h2>
+  <div class="envelopes">
+    <div class="envelope" onclick="openLetter('7df721f3-58c1-4ae5-8ddb-9098070a02f2.jpeg')">
+      <span>Your letter to me</span>
+    </div>
+    <div class="envelope" onclick="openLetter('IMG_0373.jpeg')">
+      <span>My letter to you</span>
+    </div>
+  </div>
+</div>
+
+<div class="generator">
+  <p id="loveText">Why I love you?</p>
+  <button onclick="generateLove()">Tell me 🥺</button>
+</div>
+
+<div class="secret" id="secret">💗</div>
+<div class="secret-msg" id="secretMsg">
+  You are my calm, my chaos, my home. Always.
+</div>
+
+<button class="proposal-btn" onclick="ask()">Ask Me 💝</button>
+
+<div id="proposal" style="display:none">
+  <h2>Will you be my Valentine? 🌹</h2>
+  <button class="proposal-btn" onclick="yes()">YES 💖</button>
+  <button class="proposal-btn no" id="no">No 😏</button>
+</div>
+
+</div>
+
+<!-- LETTER MODAL -->
+<div class="letter-modal" id="letterModal">
+  <span class="close" onclick="closeLetter()">&times;</span>
+  <img id="letterImg" class="letter-content">
+</div>
+
+<script>
+// floating hearts
+setInterval(()=>{
+  const h=document.createElement("div");
+  h.className="heart";
+  h.innerHTML=["💖","💕","💝"][Math.floor(Math.random()*3)];
+  h.style.left=Math.random()*100+"%";
+  h.style.animationDuration=(Math.random()*3+4)+"s";
+  document.body.appendChild(h);
+  setTimeout(()=>h.remove(),7000);
+},1200);
+
+// timeline reveal
+document.addEventListener("scroll",()=>{
+  document.querySelectorAll(".moment").forEach(m=>{
+    if(m.getBoundingClientRect().top<window.innerHeight-50){
+      m.classList.add("show");
+    }
+  });
+});
+
+// love generator
+const reasons=[
+  "the way you care 💞",
+  "your sleepy voice 🌙",
+  "your kindness 🌸",
+  "how safe you feel ✨",
+  "because life is softer with you 🤍"
+];
+function generateLove(){
+  loveText.innerText="I love you for "+reasons[Math.floor(Math.random()*reasons.length)];
+}
+
+// secret
+let timer;
+secret.onmousedown=()=>timer=setTimeout(()=>secretMsg.classList.add("show"),2500);
+secret.onmouseup=()=>clearTimeout(timer);
+
+// proposal
+function ask(){proposal.style.display="block";}
+function yes(){alert("You just made me the happiest person alive 💃🕺");}
+
+// NO tease
+const no=document.getElementById("no");
+no.addEventListener("mouseenter",()=>{
+  no.style.transform=`translate(${Math.random()*200-100}px,${Math.random()*200-100}px)`;
+  no.innerText="Nice try 😌";
+});
+
+// letters
+function openLetter(src){
+  letterModal.style.display="flex";
+  letterImg.src=src;
+}
+function closeLetter(){
+  letterModal.style.display="none";
+}
+</script>
+
+</body>
+</html>
